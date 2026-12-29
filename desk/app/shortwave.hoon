@@ -27,7 +27,7 @@
 ::      POST  /shortwave/api/act     like, comment; needs an urbit login
 ::
 /-  *shortwave
-/+  default-agent, dbug, server
+/+  default-agent, dbug, server, etag=fresh
 |%
 ::  follow: kept in the feed; otherwise we're only having a look
 ::  status: %wait no answer yet, %live, %nope they refused us
@@ -1036,7 +1036,9 @@
 ++  handle
   |=  [eyre-id=@ta req=inbound-request:eyre]
   ^-  (quip card state-6)
-  =/  give  (cury give-simple-payload:app:server eyre-id)
+  =/  give
+    |=  p=simple-payload:http
+    (give-simple-payload:app:server eyre-id (~(send etag bowl req) p))
   =/  code  |=(n=@ud `(list card)`(give [[n ~] ~]))
   =/  full=(list @t)  site:(parse-request-line:server url.request.req)
   ?:  ?=([%shortwave *] full)  (public eyre-id req t.full)
@@ -1203,7 +1205,9 @@
 ++  public
   |=  [eyre-id=@ta req=inbound-request:eyre site=(list @t)]
   ^-  (quip card state-6)
-  =/  give  (cury give-simple-payload:app:server eyre-id)
+  =/  give
+    |=  p=simple-payload:http
+    (give-simple-payload:app:server eyre-id (~(send etag bowl req) p))
   =/  code  |=(n=@ud `(list card)`(give [[n ~] ~]))
   =/  gone=simple-payload:http
     [[404 ['content-type' 'text/plain'] ~] `(as-octs:mimes:html 'Nothing on this frequency.')]
