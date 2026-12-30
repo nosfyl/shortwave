@@ -1043,6 +1043,7 @@
   =/  full=(list @t)  site:(parse-request-line:server url.request.req)
   ?:  ?=([%shortwave *] full)  (public eyre-id req t.full)
   =/  site=(list @t)  ?.(?=([%apps %shortwave *] full) ~ t.t.full)
+  =?  site  ?=([%$ ~] site)  ~  ::  /apps/shortwave/ is the front page too (Glurff asks for it)
   ?.  authenticated.req
     ?:  ?=([%api *] site)  [(code 403) state]
     =/  to  (outside site)
